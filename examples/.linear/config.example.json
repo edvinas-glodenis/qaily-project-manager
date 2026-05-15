@@ -1,0 +1,49 @@
+{
+  "_description": "Local UUID cache + session bootstrap state for the Linear MCP memory skill. All values below are placeholders; bootstrap fills real values from your Linear workspace. UUIDs are stable across Linear renames; names are display-only.",
+  "workspace": "<your-linear-workspace-slug>",
+  "default_team": "<your-team-key-e.g.-QAI>",
+  "current_project": "<local-project-key-must-match-projects-map-below>",
+  "projects": {
+    "<local-project-key>": {
+      "id": "<linear-project-uuid>",
+      "name": "<Human-readable project name>",
+      "team": "<team key>",
+      "team_id": "<team-uuid>",
+      "prd_doc_id": "<linear-document-uuid-or-null>",
+      "prd_last_synced_at": "<iso-8601-datetime-or-null>",
+      "prd_last_synced_hash": "<sha1-of-last-synced-markdown-or-null>",
+      "milestones": {
+        "v0": "<milestone-uuid>",
+        "v1": "<milestone-uuid>"
+      }
+    }
+  },
+  "labels": {
+    "ai_created": "<label-uuid>",
+    "ai_updated": "<label-uuid>",
+    "ai_needs_review": "<label-uuid>",
+    "blocked": "<label-uuid>",
+    "type": {
+      "feature": "<label-uuid>",
+      "bug": "<label-uuid>",
+      "chore": "<label-uuid>",
+      "spike": "<label-uuid>",
+      "docs": "<label-uuid>"
+    },
+    "area": {
+      "playwright": "<label-uuid>",
+      "brand": "<label-uuid>",
+      "content": "<label-uuid>",
+      "community": "<label-uuid>"
+    }
+  },
+  "states": {
+    "<team-key>": {
+      "backlog": "<state-uuid>",
+      "todo": "<state-uuid>",
+      "in_progress": "<state-uuid>",
+      "done": "<state-uuid>",
+      "cancelled": "<state-uuid>"
+    }
+  }
+}

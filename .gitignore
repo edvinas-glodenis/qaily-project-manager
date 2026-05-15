@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Never commit a real Linear config or working PRDs from a host project
+.linear/config.json
+.linear/prds/*.md
+!.linear/prds/_template.md
+
+# Local installer test artifacts
+/tmp/
+/test-install/
