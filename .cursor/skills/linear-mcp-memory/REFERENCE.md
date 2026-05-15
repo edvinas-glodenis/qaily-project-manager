@@ -81,7 +81,7 @@ Filters: `projectId`, `initiativeId`, `creatorId`, `query`, `updatedAt`. Use `qu
 
 ## Config file shape
 
-See [`.linear/config.example.json`](../../../.linear/config.example.json) — purpose: local UUID cache + session bootstrap state. **All values are placeholders**; bootstrap fills real values from your workspace. UUIDs are stable across Linear renames; names are display-only and self-heal.
+See [`examples/.linear/config.example.json`](../../../examples/.linear/config.example.json) for shape. The installer may seed `.linear/config.example.json` until first bootstrap; the agent deletes that file (and `.linear/prds/_template.md`) once `.linear/config.json` is written. **Placeholder values** in the example are filled from your workspace at bootstrap. UUIDs are stable across Linear renames; names are display-only and self-heal.
 
 ## Troubleshooting
 

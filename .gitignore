@@ -3,10 +3,10 @@
 .vscode/
 *.log
 
-# Never commit a real Linear config or working PRDs from a host project
+# Local Linear memory (never commit); canonical templates live under examples/.linear/
 .linear/config.json
-.linear/prds/*.md
-!.linear/prds/_template.md
+.linear/config.example.json
+.linear/prds/
 
 # Local installer test artifacts
 /tmp/

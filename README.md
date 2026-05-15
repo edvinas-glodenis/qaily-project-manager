@@ -4,7 +4,7 @@
 
 A Cursor Agent Skill plus the surrounding workflow that turns **Linear** into long-term memory for any Cursor project. The agent plans, executes, and ships work against a durable record — no chat-only state, no token-bloated re-listings, no PRD drift.
 
-Part of the [Qaily](https://qaily.dev) ecosystem of practical, AI-native tooling for QA and engineering teams.
+Part of the [Qaily](https://qaily.ai) ecosystem of practical, AI-native tooling for QA and engineering teams.
 
 ---
 
@@ -63,10 +63,10 @@ What lands in the target project:
 
 - `.cursor/skills/linear-mcp-memory/` (skill — copied or symlinked)
 - `.cursor/commands/continue.md` (command — copied or symlinked)
-- `.linear/config.example.json` (only if `.linear/` does not exist yet — seeded as a starting point)
-- `.linear/prds/_template.md` (only if `.linear/prds/` does not exist yet)
+- `.linear/config.example.json` (seed-only — removed after first bootstrap)
+- `.linear/prds/_template.md` (seed-only — removed after first bootstrap)
 
-The installer never overwrites existing `.linear/config.json` or PRDs.
+The installer never overwrites existing `.linear/config.json` or working PRDs. Canonical templates always remain in this repo under `examples/.linear/`. After the first bootstrap, the agent deletes the seeded `.linear/config.example.json` and `.linear/prds/_template.md` so git only sees ignored runtime files (`config.json`, `{slug}.md` PRDs).
 
 ---
 
@@ -80,6 +80,8 @@ The installer never overwrites existing `.linear/config.json` or PRDs.
    - Detect the canonical PRD doc (or offer to create one on first plan approval).
    - Run the **PRD freshness check** to reconcile any drift between Linear and the local `.linear/prds/{slug}.md` mirror.
 4. From there, plan mode iterates on the PRD locally and syncs in place; agent mode creates / runs / closes issues.
+
+On first bootstrap the agent also removes installer seeds (`.linear/config.example.json`, `.linear/prds/_template.md`). Add `.linear/` to your project `.gitignore` (see this repo's `.gitignore`) so `config.json` and working PRDs are never committed.
 
 Full mental model: read [`.cursor/skills/linear-mcp-memory/SKILL.md`](.cursor/skills/linear-mcp-memory/SKILL.md).
 

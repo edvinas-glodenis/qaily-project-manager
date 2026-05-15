@@ -6,7 +6,7 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
 
 - The Linear MCP server is auth'd via your Linear account (no workspace string in config required to make API calls).
 - One Linear team exists; one Linear project per "product / stream" you want to track.
-- `.linear/config.json` is gitignored (cache of UUIDs; rename-resilient).
+- `.linear/config.json` is gitignored (cache of UUIDs; rename-resilient). Installer seeds `config.example.json` and `prds/_template.md` only until first bootstrap; then the agent removes them. Canonical copies stay in `examples/.linear/`.
 
 ---
 
@@ -14,7 +14,7 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
 
 **Goal:** populate `.linear/config.json` once; then reuse UUIDs without re-listing.
 
-1. Read `../../../.linear/config.json`. If absent or missing keys, continue.
+1. Read `../../../.linear/config.json`. If absent or missing keys, continue. Remember whether this session is **first initialization** (no valid config before step 9).
 2. **Teams:** `list_teams { limit: 50 }`. Pick the default team; cache `default_team` (name/key like `QAI`) and `team_id` (UUID).
 3. **Project:**
    - If `current_project` is set and `projects.{key}.id` exists: validate with `get_project { query: id }`. If `name` differs, silently update cache. If 404, re-resolve.
@@ -52,8 +52,12 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
    On any successful `save_document` or `get_document → write local`, update `projects.{key}.prd_last_synced_at` to the returned `updatedAt`.
 
 9. Write `.linear/config.json` back to disk.
+10. **First-init cleanup** (only when step 9 created or fully populated config for the first time — not on routine re-bootstrap):
+    - Delete `.linear/config.example.json` if present.
+    - Delete `.linear/prds/_template.md` if present.
+    - Do not delete working PRDs (`.linear/prds/{slug}.md`). Shape reference: `examples/.linear/config.example.json` and `examples/.linear/prds/_template.md`.
 
-**Failure handling:** any 401/403 → stop and tell the user to re-auth the Linear MCP. Never silently fall back.
+**Failure handling:** any 401/403 → stop and tell the user to re-auth the Linear MCP. Never silently fall back. Do not run step 10 if bootstrap failed before step 9 completed.
 
 ---
 

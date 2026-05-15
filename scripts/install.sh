@@ -7,7 +7,8 @@
 # Default mode is copy. Pass --symlink to link the skill + command to this
 # repo (live updates) instead. --force overwrites an existing skill/command
 # at the target path. The installer never touches an existing .linear/config.json
-# or any existing PRD file.
+# or any existing working PRD. Seeded config.example.json and prds/_template.md
+# are removed by the agent after first bootstrap (WORKFLOWS.md §1 step 10).
 
 set -euo pipefail
 
@@ -120,7 +121,7 @@ install_path \
   "${target}/.cursor/commands/continue.md" \
   "file"
 
-echo "[3/3] .linear/ scaffolding (seed-only, never overwrites)"
+echo "[3/3] .linear/ scaffolding (seed-only; agent removes after first bootstrap)"
 seed_if_missing \
   "${REPO_ROOT}/examples/.linear/config.example.json" \
   "${target}/.linear/config.example.json" \
@@ -136,3 +137,4 @@ echo "Done. Next:"
 echo "  1. Open ${target} in Cursor."
 echo "  2. Run /continue or ask the agent to bootstrap Linear memory."
 echo "  3. The agent will create .linear/config.json on first bootstrap."
+echo "  4. After first bootstrap, seeded config.example.json and prds/_template.md are deleted."

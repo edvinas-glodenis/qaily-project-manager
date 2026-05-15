@@ -4,6 +4,10 @@ All notable changes to Qaily Project Manager are recorded here. Format follows [
 
 ## [Unreleased]
 
+### Changed
+- Bootstrap first-init cleanup: agent deletes `.linear/config.example.json` and `.linear/prds/_template.md` after writing `config.json` (canonical copies stay in `examples/.linear/`).
+- `.gitignore`: ignore all of `.linear/prds/` and `.linear/config.example.json`; removed `!.linear/prds/_template.md` exception that caused the template to appear as an untracked file.
+
 ### Added
 - Extracted from the `qaily-project` brain into a standalone repo.
 - `linear-mcp-memory` skill (SKILL.md, WORKFLOWS.md, REFERENCE.md, NAMING.md, TEMPLATES.md).

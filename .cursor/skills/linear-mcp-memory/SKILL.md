@@ -43,7 +43,7 @@ MCP server name in Cursor: **user-Linear** (configured at user scope in `~/.curs
 
 Full step-by-step: [WORKFLOWS.md §1](WORKFLOWS.md). Summary:
 
-1. Read [.linear/config.json](../../../.linear/config.json) (see [config.example.json](../../../.linear/config.example.json) for shape).
+1. Read [.linear/config.json](../../../.linear/config.json) (shape: [examples/.linear/config.example.json](../../../examples/.linear/config.example.json); local `.linear/config.example.json` is removed after first init).
 2. Resolve and cache anything missing once: team, project, issue statuses, label set, milestones, `prd_doc_id`.
 3. Rename-resilience: `get_project { query: id }` to refresh display name; 404 → re-bootstrap that entry.
 4. **PRD freshness check** (cheap `list_documents` metadata call) — see [WORKFLOWS.md §1 step 8](WORKFLOWS.md). Detects local ↔ Linear drift before any PRD read or write.
