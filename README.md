@@ -106,7 +106,7 @@ Full decision matrix: [`.cursor/skills/linear-mcp-memory/WORKFLOWS.md`](.cursor/
 
 - **No raw UUIDs** in user-facing text. Always use Linear identifiers (`QAI-12`).
 - **Issue bodies ≤ 250 words; comments ≤ 80 words.** Hard caps.
-- **One canonical PRD doc per project.** Updated in place via `save_document { id, content }`.
+- **One canonical PRD doc per project.** Updated in place via `save_document { id, content }`. **Keep it current:** any strategic decision, new scoped ticket, or completed cross-cutting work must update the PRD (sections + change log) in the same session — not only Linear issues or README.
 - **No issue lists embedded in PRDs.** Use `list_issues` with filters.
 - **Cache once per session.** Never re-list teams / labels / states / milestones mid-session.
 

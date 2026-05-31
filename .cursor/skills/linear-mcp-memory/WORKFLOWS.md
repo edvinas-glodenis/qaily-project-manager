@@ -101,6 +101,7 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
      blocks: ["QAI-15"]                             // optional, append-only
    }
    ```
+   **PRD check on create:** if the ticket introduces scope, reverses a decision, or belongs in **Plan map** / **Requirements** but is not there yet → edit `.linear/prds/{slug}.md` (at minimum `## Change log`: `YYYY-MM-DD — {identifier}: …`) and run §4 sync **before or immediately after** `save_issue`. Link the PRD doc in `links` when helpful.
 3. **Start work:** `save_issue { id, state: "<states.{team}.in_progress>", labels: ["ai/created", "ai/updated", "type/<type>", "area/<area>"] }`. **Pass the full label set every time** — empirically, `save_issue` labels replace rather than append (see REFERENCE.md).
 4. **Progress comments** (each ≤80 words):
    ```
@@ -111,14 +112,37 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
    - `save_issue { id, title?, description? }` for title/body edits.
    - To split: create child issues with `parentId` set to the current issue id.
    - To cancel: `save_issue { id, state: "<states.{team}.cancelled>" }` + a comment with the reason.
-   - Append a one-liner to `.linear/prds/{slug}.md` `## Change log`; `save_document { id, content }` to sync.
+   - Append a one-liner to `.linear/prds/{slug}.md` `## Change log`; `save_document { id, content }` to sync (§4).
 6. **Complete:**
+   - **PRD gate:** if this work changed requirements, architecture, runtime model, or a prior decision → update the relevant PRD sections + `## Change log` (`{identifier}: …`) and **sync via §4 before** marking Done. README/repo docs alone are not sufficient.
    - `save_issue { id, state: "<states.{team}.done>" }`.
    - Final `save_comment` linking PRs / commits / file paths (≤80 words).
 
 ---
 
 ## 4. PRD updates
+
+**The PRD is canonical for strategy.** Issues and comments are for execution detail. If the PRD and a closed ticket disagree, the PRD should have been updated when the ticket closed — fix that drift immediately.
+
+### When you MUST update the PRD
+
+Update `.linear/prds/{slug}.md` **and** sync to Linear (`save_document`) in the **same session** when any of the following happen:
+
+1. **New or changed decision** — stack, domain, architecture, non-goals, acceptance criteria, runtime model.
+2. **New ticket for scope not in the PRD** — backlog/Todo issue for a capability, epic, or constraint not yet documented (at minimum add a **Change log** line when creating the issue).
+3. **Scope change on an in-flight issue** — split, cancel, or materially rewrite title/body (step 5 in §3).
+4. **Completing strategic work** — merging infra, control plane, or cross-cutting behavior that future agents must know (step 6 **PRD gate** in §3).
+5. **Plan approval** — plan mode (§2).
+6. **Superseding old text** — replace outdated PRD sections; do not leave contradictory **Requirements** / **Architecture** paragraphs.
+
+**Optional (batch OK):** typo fixes, clarifications that do not change meaning, README-only ops notes with no strategic impact.
+
+### How to update (same every time)
+
+1. Edit `.linear/prds/{slug}.md` — touch the relevant section(s) and append to `## Change log`:
+   - Format: `- YYYY-MM-DD — {identifier}: one-line summary` (e.g. `EDV-39: named tunnel on agents.qaily.lt`).
+2. Run **pre-write guard** (below), then `save_document { id: prd_doc_id, content: <full markdown> }`.
+3. Set `projects.{key}.prd_last_synced_at` to the returned `updatedAt`.
 
 - **Source of truth:** `.linear/prds/{slug}.md` on disk, **after** the bootstrap freshness check (§1 step 8). Local is not authoritative until reconciled.
 - **Sync:** `save_document { id: prd_doc_id, content: <full markdown> }` updates in place — no v2 doc spam, unlike Plane.
@@ -129,7 +153,7 @@ MCP server: **user-Linear**. See [REFERENCE.md](REFERENCE.md) for tool names and
   3. Ask: **keep local** (overwrite remote), **pull remote** (overwrite local), or **manual merge** (open both, agent waits).
   4. After resolution, update `prd_last_synced_at` to the new `remote.updatedAt`. Never auto-resolve.
 - **After every successful sync** (write or pull): update `projects.{key}.prd_last_synced_at` to the `updatedAt` returned by Linear.
-- **Cadence:** sync on plan approval and on material scope changes. Minor edits can batch.
+- **Cadence:** sync on plan approval, on every item in **When you MUST update** above, and before ending a session that touched strategy if bootstrap flagged local-only drift. Do not batch strategic PRD updates across sessions.
 - **Inline anchored comments:** for review-style remarks, `save_comment { documentId, body }` creates an inline comment anchored to the relevant quoted text (Linear's anchored comment feature). To peek at recent reviewer activity without pulling the full body, `list_comments { documentId, orderBy: "updatedAt", limit: 3 }` is cheap.
 
 ---
@@ -190,7 +214,11 @@ flowchart TD
     work --> note[save_comment short]
     note --> doneQ{Done}
     doneQ -->|no| work
-    doneQ -->|yes| finish[save_issue state Done plus final comment]
+    doneQ -->|yes| prdGate{Strategic PRD change?}
+    prdGate -->|yes| prdSync[Edit local PRD plus save_document]
+    prdSync --> prdStamp[Update prd_last_synced_at]
+    prdStamp --> finish[save_issue state Done plus final comment]
+    prdGate -->|no| finish
 ```
 
 ---
@@ -199,6 +227,8 @@ flowchart TD
 
 - Embedding the issue list inside the PRD ("static catalog"). Use `list_issues` filters instead.
 - Creating a new PRD document on every edit. Always pass `id` to `save_document`.
+- **Closing strategic issues or posting decision comments without updating and syncing the PRD.** Tickets are not a substitute for the PRD.
+- **Ending a session after architecture/requirement changes with only README or code updated.** The PRD change log and relevant sections must match.
 - Calling `list_teams` / `list_projects` / `list_issue_statuses` more than once per session.
 - Loading full descriptions of completed issues into context for status overviews.
 - Using `query` for things you can filter by `state` / `label` / `project` (server-side filters are cheaper).

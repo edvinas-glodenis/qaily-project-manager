@@ -23,6 +23,7 @@ Notes for AI:
 - Paths: path/to/file.ts, path/to/other.md
 - Constraints: ...
 - Out of scope: ...
+- **PRD:** if this issue encodes new scope or changes a prior decision, add a line to `.linear/prds/{slug}.md` `## Change log` and sync (WORKFLOWS.md §4) when creating or before Done.
 ```
 
 When the issue is a sub-task, replace `Goal` with `Sub-goal` and reference the parent's identifier (e.g. `Parent: QAI-12`).

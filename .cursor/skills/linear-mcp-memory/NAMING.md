@@ -115,9 +115,9 @@ Rules:
 - **Take to work:** state → `In Progress`. Add label `ai/updated`. Optional comment "Picking up".
 - **Block:** add `blockedBy` edge to the blocker(s); add label `blocked`. Comment with the blocker's identifier and reason (≤80 w).
 - **Unblock:** `removeBlockedBy` or wait for the blocker's done state; remove the `blocked` label via Linear UI (this MCP can't remove labels, only append).
-- **Scope change:** update title/description with `save_issue { id }`. For splits, create child issues with `parentId`. Append a one-liner to PRD change log + `save_document` sync.
-- **Cancel:** state → `Cancelled` + comment with reason.
-- **Done:** state → `Done` + final comment with PR / commits / paths.
+- **Scope change:** update title/description with `save_issue { id }`. For splits, create child issues with `parentId`. Append a one-liner to PRD change log + `save_document` sync (required).
+- **Cancel:** state → `Cancelled` + comment with reason; update PRD change log if the cancel reverses planned scope.
+- **Done:** state → `Done` + final comment with PR / commits / paths. **Strategic work:** PRD sections + change log must be synced before Done (WORKFLOWS.md §4).
 
 ## Cross-cutting rules
 

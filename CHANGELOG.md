@@ -5,6 +5,7 @@ All notable changes to Qaily Project Manager are recorded here. Format follows [
 ## [Unreleased]
 
 ### Changed
+- **PRD-first rule:** SKILL.md, WORKFLOWS.md §3–§4, NAMING.md, `/continue`, and TEMPLATES.md now require PRD update + `save_document` sync when creating scoped tickets, changing decisions, or completing strategic work — not only on plan approval.
 - Bootstrap first-init cleanup: agent deletes `.linear/config.example.json` and `.linear/prds/_template.md` after writing `config.json` (canonical copies stay in `examples/.linear/`).
 - `.gitignore`: ignore all of `.linear/prds/` and `.linear/config.example.json`; removed `!.linear/prds/_template.md` exception that caused the template to appear as an untracked file.
 

@@ -17,7 +17,25 @@ description: >-
 
 Treat **Linear** as the durable record of intent, scope and progress. Do not rely on chat alone for what is planned or what was done — mirror it here.
 
-## When this skill applies
+**The PRD is the main strategic document.** Linear issues track execution. When decisions, architecture, or scope change — or when you create tickets for work not yet reflected in the PRD — **update the PRD in the same session** (local file + `save_document` sync). Do not leave strategic truth only in closed tickets or chat.
+
+## PRD-first rule (mandatory)
+
+See [WORKFLOWS.md §4](WORKFLOWS.md) for the full checklist and sync steps. Summary:
+
+| Trigger | PRD action |
+|---------|------------|
+| New strategic decision (stack, domain, architecture, scope pivot) | Update **Requirements** / **Architecture** / **Non-goals** + **Change log** → sync |
+| Reversing or refining a prior PRD decision | Same + reference the issue id in the change-log line |
+| Creating a ticket for scope **not already in the PRD** | Add a one-liner to **Change log** (or relevant section) **before or when** creating the issue → sync |
+| Completing work that changes how the system works | Update affected PRD sections + **Change log** (`EDV-XX: …`) → sync **before or when** marking **Done** |
+| New epic / milestone | Update **Plan map**; `save_milestone` if needed → sync |
+| Plan-only iteration | Edit local PRD; sync on user approval (plan mode) |
+
+**Anti-pattern:** closing issues, posting long comments, or updating README only — while the PRD still describes the old world. If bootstrap flagged **local-only drift** at session start, sync the PRD before ending the session when you touched strategy.
+
+**Minimum sync:** one dated line in `## Change log` with the Linear identifier (e.g. `EDV-46: launchd services + health check`). Material changes also update **R*** requirements or **Architecture**.
+
 
 - "Plan project X" / "/sprint-braintree" / "/plan-braintree" → plan mode.
 - "Start work on QAI-12" / "Pick the next ticket" / "/continue" → agent mode.
@@ -35,7 +53,7 @@ Treat **Linear** as the durable record of intent, scope and progress. Do not rel
 | Task / ticket | **Issue** |
 | Sub-task | **Issue** with `parentId` set (max 2 levels) |
 | Dependency | `blocks` / `blockedBy` / `relatedTo` on issues; `duplicateOf` when one issue supersedes another |
-| Decision log entry | Issue or project **comment** (≤80 words) + PRD change-log one-liner |
+| Decision log entry | Issue or project **comment** (≤80 words) + **PRD `## Change log` one-liner (required)** + `save_document` sync when strategic |
 
 MCP server name in Cursor: **user-Linear** (configured at user scope in `~/.cursor/mcp.json`; project-level `.cursor/mcp.json` does not need to redeclare it).
 
@@ -69,11 +87,11 @@ Full step-by-step: [WORKFLOWS.md §2](WORKFLOWS.md). Key rules:
 
 Full step-by-step: [WORKFLOWS.md §3](WORKFLOWS.md). Key rules:
 
-- Create issue with `save_issue` (mandatory fields per [NAMING.md](NAMING.md); body template per [TEMPLATES.md](TEMPLATES.md)).
+- Create issue with `save_issue` (mandatory fields per [NAMING.md](NAMING.md); body template per [TEMPLATES.md](TEMPLATES.md)). If the ticket encodes **new scope or a decision** not in the PRD, update `.linear/prds/{slug}.md` and sync **in the same session** (see PRD-first rule above).
 - Start work: `save_issue { id, state: "In Progress", labels: [full set] }`. **Always pass the full label set** — the MCP replaces labels in practice (see [REFERENCE.md](REFERENCE.md)).
 - Progress: `save_comment` ≤80 words, structured `Done / Blocked / Next`. Reply via `parentId`.
-- Scope change: update title/body, split via `parentId`, or cancel + reason. Append a one-liner to PRD `## Change log` and sync.
-- Done: `save_issue { id, state: "Done" }` + final `save_comment` linking PRs / commits / paths.
+- Scope change: update title/body, split via `parentId`, or cancel + reason. **Always** append a one-liner to PRD `## Change log` and `save_document` sync (§4).
+- Done: update PRD if the work changed requirements, architecture, or decisions (§4) → `save_issue { id, state: "Done" }` + final `save_comment` linking PRs / commits / paths. **Do not mark Done on strategic work without PRD synced.**
 
 ## `/continue` workflow
 

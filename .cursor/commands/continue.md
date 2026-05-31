@@ -37,3 +37,6 @@ Use the **user-Linear** MCP server and the skill **linear-mcp-memory** (`.cursor
 
 8. **Context limit**
    After picking, load **only** that issue's full body and its direct relations. Do not keep large `list_issues` payloads in context.
+
+9. **PRD sync (when work changes strategy)**
+   If implementation creates tickets, reverses decisions, or completes work that changes requirements/architecture → update `.linear/prds/{current_project}.md` and `save_document` per WORKFLOWS.md §4 **in the same session**. Do not mark strategic issues **Done** without PRD synced.
